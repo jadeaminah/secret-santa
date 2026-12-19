@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rodgers Secret Santa 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/young-serif@5.3.1/400.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f5,#08140f);--ever:light-dark(#0f3d2e,#0b2c21);--card:light-dark(#fff,#11241c);--ink:light-dark(#13221b,#e8f1ec);--mute:light-dark(#5a6d64,#9fb5aa);--line:light-dark(#d9e3de,#21382d);--red:#c8102e;--gold:#e9b949;--tag:light-dark(#fff8ec,#2a2115);--tagink:light-dark(#2a1a10,#f6ead6);--tagline:light-dark(#d9b98a,#6b5434)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;margin:0;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 22px;min-height:44px;cursor:pointer;background:var(--red);color:#fff}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button.link{background:none;color:var(--mute);padding:6px 8px;min-height:36px;font-weight:600;text-decoration:underline}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+input,select{font:inherit;font-size:16px;width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hide{display:none!important}
+.card{background:var(--card);border-radius:18px;padding:22px;margin:0 0 18px;box-shadow:0 1px 0 var(--line)}
+.card h2{font-size:26px;margin-bottom:4px}
+.card h3{font-size:22px;margin-bottom:4px}
+.mute{color:var(--mute);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:14px}
+.err{color:var(--red);font-weight:600;font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--ever);color:#f4efe2;padding:34px 0 70px;position:relative;overflow:hidden}
+header h1{font-size:clamp(34px,8vw,52px);color:#fff}
+header p{margin:10px 0 0;color:#cfe0d6}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.facts span{background:rgba(255,255,255,.1);border-radius:999px;padding:5px 12px;font-size:14px}
+.lights{position:absolute;left:0;right:0;top:0;height:22px;display:flex;justify-content:space-around}
+.lights i{width:10px;height:14px;border-radius:50% 50% 45% 45%;margin-top:8px;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.lights i:nth-child(3n){background:var(--red);box-shadow:0 0 10px var(--red)}
+.lights i:nth-child(3n+1){background:#7fd1a5;box-shadow:0 0 10px #7fd1a5}
+main{margin-top:-46px;position:relative}
+
+.tabs{display:flex;gap:6px;background:var(--bg);border-radius:999px;padding:4px;margin-bottom:18px}
+.tabs button{flex:1;background:transparent;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.wish{display:grid;gap:8px;padding:14px 0;border-top:1px solid var(--line)}
+.num{font-family:"Young Serif",serif;color:var(--red);font-size:20px}
+
+.tag{position:relative;background:var(--tag);color:var(--tagink);border-radius:14px;padding:26px 22px 22px;border:2px dashed var(--tagline);animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+.tag .to{font-size:14px;opacity:.75}
+.tag h2{font-size:clamp(32px,8vw,46px);color:var(--red);margin:2px 0 14px}
+.tag ol{margin:0;padding-left:22px}
+.tag li{margin:0 0 10px;font-size:17px}
+.tag a{color:inherit;font-weight:700;font-size:14px;margin-left:6px;white-space:nowrap}
+.hole{position:absolute;top:14px;right:18px;width:16px;height:16px;border-radius:50%;background:var(--card);border:2px solid var(--tagline)}
+@keyframes pop{from{transform:scale(.6) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
+.drawbox{text-align:center;padding:34px 22px}
+.gift{width:120px;height:110px;margin:0 auto 18px;position:relative}
+.gift b{position:absolute;inset:30px 0 0;background:var(--red);border-radius:8px}
+.gift b::after,.gift u::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:16px;margin-left:-8px;background:var(--gold)}
+.gift u{position:absolute;left:-6px;right:-6px;top:16px;height:22px;background:#a50d26;border-radius:6px}
+.gift s{position:absolute;left:50%;top:0;width:44px;height:22px;margin-left:-22px;border:6px solid var(--gold);border-radius:50% 50% 0 0;border-bottom:0}
+.shake .gift{animation:shake .5s infinite}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+
+.chips{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 14px;display:flex;align-items:center;gap:6px}
+.chips li.done::after{content:"✓";color:#2e9b63;font-weight:700}
+.chips li button{min-height:32px;padding:2px 10px;font-size:13px;background:transparent;color:var(--mute)}
+#admin{border:2px solid var(--gold)}
+.chips li.new{animation:chip .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes chip{0%{transform:scale(.3);background:var(--gold)}60%{background:var(--gold)}100%{transform:none}}
+.bar{height:10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .8s ease}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow b{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(20px,260px);opacity:0}}
+.lights i{animation:blink 1.6s infinite alternate}
+.lights i:nth-child(2n){animation-delay:.8s}
+@keyframes blink{to{opacity:.35;box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <h1 id="title">Rodgers Secret Santa 2026</h1>
+    <p id="status-line">Loading…</p>
+    <div class="facts" id="facts"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- Not logged in -->
+<section class="card hide" id="enter">
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tab-new" aria-selected="true">I'm new</button>
+    <button type="button" role="tab" id="tab-back" aria-selected="false">I've already joined</button>
+  </div>
+
+  <form id="join-form">
+    <h2>Let's do thissss</h2>
+    <p style="background:var(--gold);color:#2a1a10;border-radius:10px;padding:10px 14px;font-weight:700;margin:10px 0">Everyone uses the PIN 1234</p>
+    <p class="mute">Add your name and list three things you'd love. Links are optional, Amazon or anywhere.</p>
+    <div class="grid">
+      <div><label for="j-name">Your name</label><input id="j-name" maxlength="40" placeholder="e.g. Aunt Denise" autocomplete="off"></div>
+      <div><label for="j-pin">PIN</label><input id="j-pin" inputmode="numeric" maxlength="4" pattern="\d{4}" value="1234" autocomplete="off"></div>
+    </div>
+    <div id="j-wishes" style="margin-top:8px"></div>
+    <div class="row"><button type="submit">Join</button><span class="err" id="j-err"></span></div>
+  </form>
+
+  <form id="login-form" class="hide">
+    <h2>Welcome back</h2>
+    <p class="mute">Use the name you joined with. The PIN is 1234.</p>
+    <div class="grid">
+      <div><label for="l-name">Your name</label><input id="l-name" maxlength="40" autocomplete="off"></div>
+      <div><label for="l-pin">PIN</label><input id="l-pin" inputmode="numeric" maxlength="4" value="1234" autocomplete="off"></div>
+    </div>
+    <div class="row"><button type="submit">Log in</button><span class="err" id="l-err"></span></div>
+    
+  </form>
+</section>
+
+<!-- Logged in: match -->
+<section class="card hide" id="reveal">
+  <div class="tag">
+    <span class="hole"></span>
+    <div class="to">You're Secret Santa for</div>
+    <h2 id="r-name"></h2>
+    <div style="opacity:.75;font-size:14px;margin-bottom:8px">Their wish list</div>
+    <ol id="r-wishes"></ol>
+  </div>
+  <p class="mute" style="margin:14px 0 0">Only you can see this. Log back in anytime to check for updates to their list.</p>
+</section>
+
+<section class="card drawbox hide" id="drawbox">
+  <div class="gift" aria-hidden="true"><b></b><u></u><s></s></div>
+  <h2>Names have been drawn</h2>
+  <p class="mute" id="draw-note">Tap to find out who you're shopping for.</p>
+  <button type="button" id="draw-btn">Reveal my person</button>
+</section>
+
+<!-- Logged in: my list -->
+<section class="card hide" id="mine">
+  <h2 id="hello">Your wish list</h2>
+  <p class="mute" id="mine-sub">Your Santa sees this. Update it anytime.</p>
+  <form id="mine-form">
+    <div id="m-wishes"></div>
+    <div class="row"><button type="submit">Save changes</button><button type="button" class="link" id="logout">Log out</button><span class="mute" id="m-note"></span></div>
+  </form>
+</section>
+
+<section class="card" id="people">
+  <h3>Who's in <span class="mute" id="count"></span></h3>
+  <div class="bar hide" id="pbar-wrap" aria-hidden="true"><i id="pbar"></i></div>
+  <ul class="chips" id="plist"><li class="mute">No one yet</li></ul>
+</section>
+
+<!-- Organizer (open with #organizer at the end of the link) -->
+<section class="card hide" id="admin">
+  <h3>Organizer</h3>
+  <form id="a-set" class="hide">
+    <p class="mute">Set your organizer PIN. Do this right away so nobody else can.</p>
+    <div class="grid"><div><label for="a-newpin">Organizer PIN (4 numbers)</label><input id="a-newpin" inputmode="numeric" maxlength="4" autocomplete="off"></div></div>
+    <div class="row"><button type="submit">Set PIN</button><span class="err" id="a-set-err"></span></div>
+  </form>
+  <form id="a-login" class="hide">
+    <div class="grid"><div><label for="a-pin">Organizer PIN</label><input id="a-pin" inputmode="numeric" maxlength="4" autocomplete="off"></div></div>
+    <div class="row"><button type="submit">Open organizer tools</button><span class="err" id="a-login-err"></span></div>
+  </form>
+  <div id="a-panel" class="hide">
+    <form id="a-cfg">
+      <div class="grid">
+        <div><label for="c-title">Exchange name</label><input id="c-title" maxlength="50" placeholder="Rodgers Secret Santa 2026"></div>
+        <div><label for="c-budget">Budget</label><input id="c-budget" maxlength="20" placeholder="$30"></div>
+        <div><label for="c-date">Exchange day</label><input id="c-date" maxlength="40" placeholder="Exchange happens: Christmas Day"></div>
+      </div>
+      <div class="row"><button type="submit" class="ghost">Save details</button></div>
+    </form>
+
+    <h3 style="margin-top:24px">People</h3>
+    <ul class="chips" id="a-people"></ul>
+
+    <h3 style="margin-top:24px">No-draw pairs</h3>
+    <p class="mute">These two won't draw each other, like spouses.</p>
+    <div class="grid">
+      <div><label for="p-a">Person</label><select id="p-a"></select></div>
+      <div><label for="p-b">Won't draw</label><select id="p-b"></select></div>
+    </div>
+    <div class="row"><button type="button" class="ghost" id="p-add">Add pair</button></div>
+    <ul class="chips" id="a-pairs"></ul>
+
+    <div class="row" style="margin-top:28px">
+      <button type="button" id="a-draw">Draw names</button>
+      <button type="button" class="ghost hide" id="a-reset">Reset draw</button>
+    </div>
+    <p class="err" id="a-err"></p>
+    <p class="mute" id="a-note"></p>
+  </div>
+</section>
+
+<p class="mute" style="text-align:center;margin:8px 0 40px">Each match is only shown to the person who drew it. Not even the organizer can see them.</p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = { get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch{ return null; } }, set(k,v){ try{ v==null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); }catch{} } };
+const show = (id, on) => $(id).classList.toggle('hide', !on);
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FEST = ['#c8102e','#e9b949','#2e9b63','#ffffff'];
+function boom(size = 'small'){
+  if(calm || typeof confetti !== 'function') return;
+  if(size === 'small'){ confetti({ particleCount: 70, spread: 70, origin:{ y:.7 }, colors: FEST }); return; }
+  const end = Date.now() + 1600;
+  (function frame(){
+    confetti({ particleCount: 6, angle: 60, spread: 60, origin:{ x:0, y:.7 }, colors: FEST });
+    confetti({ particleCount: 6, angle: 120, spread: 60, origin:{ x:1, y:.7 }, colors: FEST });
+    if(Date.now() < end) requestAnimationFrame(frame);
+  })();
+  confetti({ particleCount: 160, spread: 100, startVelocity: 45, origin:{ y:.55 }, colors: FEST });
+}
+if(!calm) $('snow').innerHTML = Array.from({length: 26}, () => `<b style="left:${Math.random()*100}%;animation-duration:${5+Math.random()*6}s;animation-delay:${-Math.random()*10}s;transform:scale(${.5+Math.random()})"></b>`).join('');
+
+const S = { known:null, pub:null, me:null, match:null, revealed:false, session: store.get('santa-me'), adminPin:null, admin:null };
+
+async function api(action, data = {}){
+  try{
+    const r = await fetch('/api', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ action, ...data }) });
+    return await r.json();
+  }catch{ return { ok:false, error:'Connection problem. Try again.' }; }
+}
+
+function wishFields(prefix){
+  return [1,2,3].map(i => `<div class="wish"><span class="num">${i}</span>
+    <label class="sr" for="${prefix}${i}t">Gift idea ${i}</label><input id="${prefix}${i}t" maxlength="120" placeholder="Gift idea">
+    <label class="sr" for="${prefix}${i}u">Link ${i}</label><input id="${prefix}${i}u" maxlength="600" inputmode="url" placeholder="Link (optional)"></div>`).join('');
+}
+$('j-wishes').innerHTML = wishFields('jw');
+$('m-wishes').innerHTML = wishFields('mw');
+const readWishes = p => [1,2,3].map(i => ({ t: $(p+i+'t').value.trim(), u: $(p+i+'u').value.trim() }));
+const fillWishes = (p, ws) => [1,2,3].forEach(i => { const w = (ws||[])[i-1] || {}; $(p+i+'t').value = w.t||''; $(p+i+'u').value = w.u||''; });
+
+function linkHtml(u){
+  if(!u || !/^https:\/\//.test(u)) return '';
+  let host; try{ host = new URL(u).hostname.replace(/^www\./,''); }catch{ return ''; }
+  const label = /amazon\.|amzn\./.test(host) ? 'View on Amazon' : 'View on ' + host;
+  return `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
+}
+
+function render(){
+  const p = S.pub; if(!p) return;
+  const c = p.config, drawn = c.status === 'drawn';
+  $('title').textContent = document.title = c.title || 'Rodgers Secret Santa 2026';
+  $('facts').innerHTML = [c.budget && 'Budget ' + c.budget, c.date].filter(Boolean).map(f => `<span>${esc(f)}</span>`).join('');
+  const seen = p.people.filter(x => x.revealed).length;
+  $('status-line').textContent = drawn ? `Names are drawn. ${seen} of ${p.people.length} have checked their person.` : 'Add your wish list. The organizer draws names once everyone is in.';
+
+  $('count').textContent = p.people.length ? `(${p.people.length})` : '';
+  const fresh = S.known ? p.people.filter(x => !S.known.has(x.id)).map(x => x.id) : [];
+  S.known = new Set(p.people.map(x => x.id));
+  $('plist').innerHTML = p.people.length ? [...p.people].sort((a,b)=>a.name.localeCompare(b.name)).map(x => `<li class="${drawn && x.revealed ? 'done':''} ${fresh.includes(x.id) ? 'new':''}">${esc(x.name)}</li>`).join('') : '<li class="mute">No one yet</li>';
+  show('pbar-wrap', drawn && p.people.length > 0);
+  $('pbar').style.width = (p.people.length ? Math.round(seen / p.people.length * 100) : 0) + '%';
+
+  const inn = !!S.me;
+  show('enter', !inn);
+  if(!inn && drawn){ setTab('back'); $('tab-new').classList.add('hide'); } else $('tab-new').classList.remove('hide');
+  show('mine', inn);
+  if(inn) $('hello').textContent = `Hi ${S.me.name}, here's your wish list`;
+  if(inn) $('mine-sub').textContent = drawn ? 'Your Santa sees this. Update it anytime.' : "You're in! 🎉 Come back to this link once names are drawn to see your person. You can update your list anytime.";
+  show('drawbox', inn && drawn && !S.match);
+  show('reveal', inn && !!S.match);
+  if(S.match){
+    $('r-name').textContent = S.match.name;
+    const ws = (S.match.wishes||[]).filter(w => w.t);
+    $('r-wishes').innerHTML = ws.length ? ws.map(w => `<li>${esc(w.t)}${linkHtml(w.u)}</li>`).join('') : '<li>No ideas added yet. Check back soon.</li>';
+  }
+  renderAdmin();
+}
+
+function setTab(t){
+  $('tab-new').setAttribute('aria-selected', t === 'new'); $('tab-back').setAttribute('aria-selected', t === 'back');
+  show('join-form', t === 'new'); show('login-form', t === 'back');
+}
+$('tab-new').onclick = () => setTab('new');
+$('tab-back').onclick = () => setTab('back');
+
+function applyLogin(r, session){
+  S.me = r.me; S.match = r.match; S.session = session; store.set('santa-me', session);
+  fillWishes('mw', r.me.wishes);
+}
+
+async function refresh(){
+  const r = await api('state');
+  if(!r.ok){ $('status-line').textContent = r.error || 'Could not load.'; return; }
+  S.pub = r;
+  if(S.session && !S.me){
+    const l = await api('login', S.session);
+    if(l.ok) applyLogin(l, S.session); else { S.session = null; store.set('santa-me', null); }
+  }
+  render();
+}
+
+$('join-form').addEventListener('submit', async e => {
+  e.preventDefault(); $('j-err').textContent = '';
+  const session = { name: $('j-name').value.trim(), pin: $('j-pin').value.trim() };
+  const r = await api('join', { ...session, wishes: readWishes('jw') });
+  if(!r.ok){ $('j-err').textContent = r.error; return; }
+  applyLogin(r, session); boom('small'); await refresh();
+  $('status-line').textContent = "You're in! 🎉";
+});
+
+$('login-form').addEventListener('submit', async e => {
+  e.preventDefault(); $('l-err').textContent = '';
+  const session = { name: $('l-name').value.trim(), pin: $('l-pin').value.trim() };
+  const r = await api('login', session);
+  if(!r.ok){ $('l-err').textContent = r.error; return; }
+  applyLogin(r, session); render();
+});
+
+$('mine-form').addEventListener('submit', async e => {
+  e.preventDefault(); $('m-note').textContent = 'Saving…';
+  const r = await api('save', { ...S.session, wishes: readWishes('mw') });
+  if(!r.ok){ $('m-note').textContent = r.error; return; }
+  fillWishes('mw', r.me.wishes); $('m-note').textContent = 'Saved ✓'; boom('small');
+});
+
+$('logout').onclick = () => { S.me = null; S.match = null; S.session = null; store.set('santa-me', null); render(); };
+
+$('draw-btn').onclick = async () => {
+  const box = $('drawbox'); $('draw-btn').disabled = true; box.classList.add('shake');
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  for(const line of ['Shaking the box…', 'Peeking inside…', "It's…"]){ $('draw-note').textContent = line; await wait(calm ? 200 : 900); }
+  const r = await api('reveal', S.session);
+  box.classList.remove('shake'); $('draw-btn').disabled = false;
+  if(!r.ok || !r.match){ $('draw-note').textContent = r.error || 'Something went wrong. Try again.'; return; }
+  S.match = r.match; refresh(); setTimeout(() => boom('big'), 150);
+};
+
+// ---------- organizer ----------
+const isAdminView = () => location.hash === '#organizer';
+addEventListener('hashchange', render);
+
+function renderAdmin(){
+  const on = isAdminView(); show('admin', on); if(!on || !S.pub) return;
+  show('a-set', !S.pub.adminSet);
+  show('a-login', S.pub.adminSet && !S.admin);
+  show('a-panel', !!S.admin);
+  if(!S.admin) return;
+  const c = S.admin.config, ppl = S.admin.people, drawn = c.status === 'drawn';
+  const nameOf = id => (ppl.find(p => p.id === id) || {}).name || id;
+  $('a-people').innerHTML = ppl.length ? ppl.map(p => `<li>${esc(p.name)}${drawn ? '' : `<button type="button" data-rm="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">✕</button>`}</li>`).join('') : '<li class="mute">No one yet</li>';
+  const opts = ppl.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+  for(const id of ['p-a','p-b']){ const keep = $(id).value; $(id).innerHTML = opts; if(keep) $(id).value = keep; }
+  $('a-pairs').innerHTML = (c.excl||[]).map(([x,y]) => `<li>${esc(nameOf(x))} ↔ ${esc(nameOf(y))}${drawn ? '' : `<button type="button" data-pa="${esc(x)}" data-pb="${esc(y)}" aria-label="Remove pair">✕</button>`}</li>`).join('');
+  $('p-add').disabled = drawn;
+  show('a-draw', !drawn); show('a-reset', drawn);
+  $('a-note').textContent = drawn ? 'Names are drawn. Everyone can log in and reveal their person.' : ppl.length < 3 ? 'You need at least 3 people to draw.' : `${ppl.length} people ready. Drawing locks the list.`;
+}
+
+async function adminCall(action, data = {}){
+  $('a-err').textContent = '';
+  const r = await api(action, { adminPin: S.adminPin, ...data });
+  if(!r.ok){ $('a-err').textContent = r.error; return null; }
+  if(r.config) S.admin.config = r.config;
+  return r;
+}
+async function adminReload(){
+  const r = await api('adminLogin', { adminPin: S.adminPin });
+  if(r.ok){ S.admin = { config: r.config, people: r.people }; }
+  await refresh();
+}
+
+$('a-set').addEventListener('submit', async e => {
+  e.preventDefault();
+  const pin = $('a-newpin').value.trim();
+  const r = await api('setAdmin', { pin });
+  if(!r.ok){ $('a-set-err').textContent = r.error; return; }
+  S.adminPin = pin; await adminReload(); fillCfg();
+});
+$('a-login').addEventListener('submit', async e => {
+  e.preventDefault();
+  const pin = $('a-pin').value.trim();
+  const r = await api('adminLogin', { adminPin: pin });
+  if(!r.ok){ $('a-login-err').textContent = r.error; return; }
+  S.adminPin = pin; S.admin = { config: r.config, people: r.people }; fillCfg(); render();
+});
+function fillCfg(){ if(!S.admin) return; const c = S.admin.config; $('c-title').value = c.title||''; $('c-budget').value = c.budget||''; $('c-date').value = c.date||''; }
+
+$('a-cfg').addEventListener('submit', async e => {
+  e.preventDefault();
+  if(await adminCall('adminConfig', { title:$('c-title').value, budget:$('c-budget').value, date:$('c-date').value })){ $('a-note').textContent = 'Details saved ✓'; refresh(); }
+});
+$('a-people').addEventListener('click', async e => {
+  const b = e.target.closest('[data-rm]'); if(!b) return;
+  if(b.dataset.sure !== '1'){ b.dataset.sure = '1'; b.textContent = 'Remove?'; return; }
+  if(await adminCall('adminRemove', { id: b.dataset.rm })) adminReload();
+});
+$('p-add').onclick = async () => { if(await adminCall('adminPair', { a:$('p-a').value, b:$('p-b').value })) render(); };
+$('a-pairs').addEventListener('click', async e => {
+  const b = e.target.closest('[data-pa]'); if(!b) return;
+  if(await adminCall('adminPair', { a:b.dataset.pa, b:b.dataset.pb, remove:true })) render();
+});
+function twoTap(btn, label, fn){
+  btn.onclick = async () => {
+    if(btn.dataset.sure !== '1'){ btn.dataset.sure = '1'; btn.textContent = label; return; }
+    btn.dataset.sure = ''; btn.disabled = true; await fn(); btn.disabled = false;
+  };
+}
+twoTap($('a-draw'), 'Tap again to draw names', async () => { $('a-draw').textContent = 'Draw names'; if(await adminCall('adminDraw')){ boom('big'); adminReload(); } });
+twoTap($('a-reset'), 'Tap again: this clears everyone\'s match', async () => { $('a-reset').textContent = 'Reset draw'; if(await adminCall('adminReset')){ S.match = null; adminReload(); } });
+
+refresh();
+setInterval(() => { if(!document.hidden && !document.activeElement?.matches('input,select')) refresh(); }, 30000);
+}
+</script>
+</body>
+</html>
