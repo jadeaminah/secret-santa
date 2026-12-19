@@ -204,7 +204,7 @@ main{margin-top:-46px;position:relative}
   </div>
 </section>
 
-<p class="mute" style="text-align:center;margin:8px 0 40px">Each match is only shown to the person who drew it. Not even the organizer can see them.</p>
+<div style="height:40px"></div>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
@@ -262,7 +262,7 @@ function render(){
   $('title').textContent = document.title = c.title || 'Rodgers Secret Santa 2026';
   $('facts').innerHTML = [c.budget && 'Budget ' + c.budget, c.date].filter(Boolean).map(f => `<span>${esc(f)}</span>`).join('');
   const seen = p.people.filter(x => x.revealed).length;
-  $('status-line').textContent = drawn ? `Names are drawn. ${seen} of ${p.people.length} have checked their person.` : 'Add your wish list. The organizer draws names once everyone is in.';
+  $('status-line').textContent = drawn ? `Names are drawn. ${seen} of ${p.people.length} have checked their person.` : 'Add your wish list. Jade will let you know when everyone has joined so you can go ahead and match with someone!';
 
   $('count').textContent = p.people.length ? `(${p.people.length})` : '';
   const fresh = S.known ? p.people.filter(x => !S.known.has(x.id)).map(x => x.id) : [];
